@@ -78,4 +78,19 @@ router.post('/edit/:id', async function(req, res, next) {
     }
 });
 
+// Delete a task from the database
+router.post('/delete/:id', async function(req, res, next) {
+    try {
+        var task = await Task.findByIdAndDelete(req.params.id);
+
+        if (!task) {
+            return res.status(404).send('Task not found');
+        }
+
+        res.redirect('/tasks');
+    } catch (err) {
+        next(err);
+    }
+});
+
 module.exports = router;
