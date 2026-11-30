@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+
+    <h1>My Tasks</h1>
+    <p>View and manage your tasks below.</p>
+
+    <a href="/tasks/add" class="btn btn-primary mb-3">
+        Add Task
+    </a>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Task Name</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% tasks.forEach(function(task) { %>
+                <tr>
+                    <td><%= task.taskName %></td>
+                    <td><%= task.description %></td>
+                    <td><%= task.status %></td>
+                    <td>
+                        <a href="/tasks/edit/<%= task._id %>"
+                           class="btn btn-warning btn-sm">Edit</a>
+                    </td>
+                </tr>
+            <% }); %>
+
+            <% if (tasks.length === 0) { %>
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No tasks available.
+                    </td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+
+</div>
+
+<%- include('partials/footer') %>
